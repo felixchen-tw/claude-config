@@ -111,7 +111,8 @@
     "ponytail@ponytail": true,
     "usage-meter@felix-mods": true,
     "next-steps@claude-community": true,
-    "mattpocock-skills@claude-plugins-official": true
+    "mattpocock-skills@claude-plugins-official": true,
+    "obsidian@obsidian-skills": true
   },
   "extraKnownMarketplaces": {
     "ponytail": {
@@ -130,6 +131,12 @@
       "source": {
         "source": "github",
         "repo": "anthropics/claude-plugins-community"
+      }
+    },
+    "obsidian-skills": {
+      "source": {
+        "source": "github",
+        "repo": "obsidianmd/obsidian-skills"
       }
     }
   },
