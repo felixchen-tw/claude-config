@@ -14,3 +14,5 @@ skill() { # 名稱 repo 目標目錄 [skill 所在子目錄]
 skill ai-level-check https://github.com/Raymondhou0917/ai-level-check "$HOME/ai-level-check"
 skill speak-human-tw https://github.com/Raymondhou0917/speak-human-tw.git "$HOME/projects/speak-human-tw"
 skill scientific-figure-making https://github.com/ChenLiu-1996/figures4papers.git "$HOME/projects/figures4papers" scientific-figure-making
+# settings.json 已啟用但這台還沒裝的 plugin
+sh "$HOME/.claude/sync-plugins.sh"

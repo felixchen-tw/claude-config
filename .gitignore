@@ -8,6 +8,7 @@
 !/mods/
 !/setup.sh
 !/sync-pull.sh
+!/sync-plugins.sh
 !/setup.ps1
 !/skills/
 /skills/synced/

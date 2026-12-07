@@ -18,7 +18,7 @@ powershell -ExecutionPolicy Bypass -File $HOME\.claude\setup.ps1   # Windows 11�
 
 要加新的外部 skill，就在兩支腳本各加一行 `skill` 呼叫；skill 不在 repo 根目錄時，第 4 個參數填子目錄（例如 figures4papers）。要更新外部 skill，重跑 setup 即可。
 
-啟動 Claude Code 後，`settings.json` 裡的 plugin 會自動安裝。
+Plugin：`settings.json` 啟用了但這台還沒裝的 plugin，啟動 Claude Code 不會自動補裝（skill 會載入，但快取被標成孤兒、`claude plugin list` 看不到）。`sync-plugins.sh` 負責補上缺的 marketplace（含新機器還沒登記的 claude-plugins-official）並安裝，`setup.sh` 和 dotfiles 的 `dotsync` 會在最後呼叫它，Windows 由 `setup.ps1` 末段處理。`claude plugin marketplace add` 會把來源寫回 `settings.json`（directory 來源還會改成絕對路徑），所以腳本先備份到 `backups/settings.json.pre-plugins`，結束時還原。注意 `claude plugin uninstall` 會連 `settings.json` 的啟用項一起刪掉。
 `felix-mods` 的 marketplace 路徑寫成 `~/.claude/mods`（Claude Code 會展開 `~`），Ubuntu／macOS／Windows 共用同一份 `settings.json`，不用改。
 iTerm2 的狀態 hook 只在 `~/.config/iterm2/cc-status` 存在時執行，其他機器自動略過。
 `skills/` 裡的 caveman 系列與 find-skills 是從 `npx skills` 複製進來的實體檔（不再 symlink 到 `~/.agents`），要更新就重跑 `npx skills add JuliusBrussee/caveman -g` 後再複製進來。
